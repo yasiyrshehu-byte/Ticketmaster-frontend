@@ -145,6 +145,27 @@
   }
   let state = readSaved();
 
+  const THEME_KEY = 'ticketwaves_theme';
+  function currentTheme() {
+    return storageGet('localStorage', THEME_KEY) === 'dark' ? 'dark' : 'light';
+  }
+  function applyTheme() {
+    const app = el('app');
+    if (app) app.classList.toggle('theme-dark', currentTheme() === 'dark');
+    const toggle = el('themeToggle');
+    if (toggle) {
+      toggle.textContent = currentTheme() === 'dark' ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
+      toggle.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
+    }
+  }
+  function toggleTheme() {
+    storageSet('localStorage', THEME_KEY, currentTheme() === 'dark' ? 'light' : 'dark');
+    applyTheme();
+  }
+  function themeToggle() {
+    return '<div class="theme-control"><span><strong>Appearance</strong><small>Choose how TicketWAVES looks</small></span><button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-pressed="' + (currentTheme() === 'dark' ? 'true' : 'false') + '">' + (currentTheme() === 'dark' ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode') + '</button></div>';
+  }
+
   function route() {
     const r = location.hash.replace(/^#/, '');
     return r || '/my-tickets';
@@ -269,6 +290,7 @@
       '</div>' +
       bottom(active) +
       '</div>';
+    applyTheme();
   }
   function showHelp() {
     alert('Need help? Use For You to edit your event and tickets.');
@@ -658,7 +680,7 @@
     if (storageGet('sessionStorage', FOR_YOU_UNLOCKED_KEY) !== 'true') {
       render(
         header('For You', true) +
-          '<main class="content"><section class="for-you-lock">' +
+          '<main class="content">' + themeToggle() + '<section class="for-you-lock">' +
           '<div class="for-you-lock-mark">🔒</div>' +
           '<h1>For You</h1><p>Enter your passcode to continue.</p>' +
           '<form class="for-you-lock-form" onsubmit="unlockForYou(event)">' +
@@ -690,6 +712,7 @@
     };
     render(
       header(editing ? 'Edit Event' : 'For You', true) +
+        themeToggle() +
         '<form class="form" onsubmit="saveEvent(event,\'' +
         (editing ? encodeURIComponent(editing.id) : '') +
         '\')">' +
@@ -911,6 +934,7 @@
     return myTickets();
   }
 
+  window.toggleTheme = toggleTheme;
   window.openCountryPicker = openCountryPicker;
   window.selectCountry = selectCountry;
   window.editLocation = editLocation;
