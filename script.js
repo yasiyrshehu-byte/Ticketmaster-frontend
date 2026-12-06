@@ -2,7 +2,9 @@
   'use strict';
 
   const KEY = 'ticketwaves_state_v10';
-  const FOR_YOU_PASSCODE = '2027  const LEGACY_KEYS = [
+  const FOR_YOU_PASSCODE = '2027$';
+  const FOR_YOU_UNLOCKED_KEY = 'ticketwaves_for_you_unlocked';
+  const LEGACY_KEYS = [
     'ticketwaves_state_v9',
     'ticketwaves_state_v8',
     'ticketwaves_state_v7',
