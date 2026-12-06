@@ -425,20 +425,12 @@
         '\')">⋮</button></div>' +
         g.tickets.map((t, i) => ticketCard(g, t, i)).join('') +
         '<div class="more-options">MORE OPTIONS</div>' +
-        '<div class="map"><iframe loading="lazy" title="Map" src="https://www.openstreetmap.org/export/embed.html?bbox=-79.43%2C43.63%2C-79.32%2C43.72&layer=mapnik"></iframe></div>' +
-        '<div class="map-actions">' +
-        '<button onclick="toast(\'Upgrade options\')">↥ Upgrade</button>' +
-        '<button onclick="openTransfer(\'' +
-        encodeURIComponent(g.id) +        '\')">↗ Transfer</button>' +
-        '<button onclick="startSell(\'' +
-        encodeURIComponent(g.id) +
-        '\')">⟳ Sell</button>' +
-        '</div>' +
-        '<a class="directions" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=' +
-        encodeURIComponent(
-          g.mapQuery || g.venue + ' ' + g.location || 'venue'
-        ) +
-        '">Get Directions</a>' +
+        '<div class="map"><iframe loading="lazy" title="Map showing ' + esc(g.venue || 'event venue') + '" src="https://maps.google.com/maps?q=' +
+        encodeURIComponent(g.mapQuery || [g.venue, g.location].filter(Boolean).join(', ') || g.eventName) +
+        '&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
+        '<a class="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' +
+        encodeURIComponent(g.mapQuery || [g.venue, g.location].filter(Boolean).join(', ') || g.eventName) +
+        '">Get Directions <span aria-hidden="true">↗</span></a>' +
         '</section>' +
         '<section class="extras">' +
         '<h2>EXTRAS</h2>' +
@@ -451,6 +443,11 @@
         '\')">Share You’re Going ↗</button></div>' +
         '</div>' +
         '</section>' +
+        '<nav class="floating-ticket-actions" aria-label="Ticket actions">' +
+        '<button class="ticket-action-item muted" type="button" onclick="openUpgrade(\\'' + encodeURIComponent(g.id) + '\\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg><span>Upgrade</span></button>' +
+        '<button class="ticket-action-item transfer" type="button" onclick="openTransfer(\\'' + encodeURIComponent(g.id) + '\\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Transfer</span></button>' +
+        '<button class="ticket-action-item muted" type="button" onclick="startSell(\\'' + encodeURIComponent(g.id) + '\\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9a7.5 7.5 0 0 1 12.7-2L20 12M4 17v-5h5m10.2 3a7.5 7.5 0 0 1-12.7 2L4 12"/></svg><span>Sell</span></button>' +
+        '</nav>' +
         '</main>',
       '/my-tickets'
     );
@@ -618,24 +615,30 @@
       toast('Complete the required fields');
       return;
     }
-    state.transfers = state.transfers.filter(
-      x =>
-        !(x.eventId === g.id && x.ticketIndex === idx && x.status === 'pending')
-    );
-    state.transfers.push({
-      id: uid('transfer'),
-      eventId: g.id,
-      ticketId: g.tickets[idx]?.id || '',
-      ticketIndex: idx,
-      firstName: first,
-      lastName: last,      email,
-      note: el('trNote')?.value || '',
-      status: 'pending',
-    });
+    const note = el('trNote')?.value || '';
+    const ticket = g.tickets[idx];
+    const m = el('modal');
+    m.innerHTML = '<div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><span>REVIEW TRANSFER</span><button class="close" onclick="openTransfer(\\'' + encodeURIComponent(g.id) + '\\')">Back</button></div><div class="sheet-body"><div class="workflow-summary"><strong>' + esc(g.eventName) + '</strong><p>Ticket ' + (idx + 1) + ' · Section ' + esc(ticket.section || '—') + ' · Row ' + esc(ticket.row || '—') + ' · Seat ' + esc(ticket.seat || '—') + '</p><p>Recipient: ' + esc(first + ' ' + last) + '<br>' + esc(email) + '</p>' + (note ? '<p>Note: ' + esc(note) + '</p>' : '') + '</div><p class="workflow-notice">This demo stores a local transfer request only. It does not send a ticket or contact the ticket provider.</p><button class="primary" onclick="confirmTransfer(\\'' + encodeURIComponent(g.id) + '\\',' + idx + ',\\'' + encodeURIComponent(first) + '\\',\\'' + encodeURIComponent(last) + '\\',\\'' + encodeURIComponent(email) + '\\',\\'' + encodeURIComponent(note) + '\\')">Save Transfer Request</button></div></div>';
+    m.classList.add('show');
+    m.setAttribute('aria-hidden', 'false');
+  }
+  function confirmTransfer(id, idx, first, last, email, note) {
+    const g = state.tickets.find(x => x.id === decodeURIComponent(id));
+    if (!g || !g.tickets[idx]) return;
+    state.transfers = state.transfers.filter(x => !(x.eventId === g.id && x.ticketIndex === idx && x.status === 'pending'));
+    state.transfers.push({id:uid('transfer'),eventId:g.id,ticketId:g.tickets[idx].id || '',ticketIndex:idx,firstName:decodeURIComponent(first),lastName:decodeURIComponent(last),email:decodeURIComponent(email),note:decodeURIComponent(note),status:'pending',localOnly:true});
     save();
     closeModal();
     go('/event/' + encodeURIComponent(g.id));
-    toast('Transfer Pending');
+    toast('Local transfer request saved');
+  }
+  function openUpgrade(id) {
+    const g = state.tickets.find(x => x.id === decodeURIComponent(id));
+    if (!g) return;
+    const m = el('modal');
+    m.innerHTML = '<div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><span>UPGRADE TICKETS</span><button class="close" onclick="closeModal()">Done</button></div><div class="sheet-body"><div class="workflow-summary"><strong>' + esc(g.eventName) + '</strong><p>' + g.tickets.length + ' ticket(s) in your order</p><p>Current seats: ' + g.tickets.map(t => 'Section ' + esc(t.section || '—') + ', Row ' + esc(t.row || '—') + ', Seat ' + esc(t.seat || '—')).join('<br>') + '</p></div><div class="workflow-notice">Upgrade inventory and price differences must come from your ticket provider. No provider connection is configured for this site, so available seats and prices cannot be verified and no upgrade can be submitted.</div><button class="secondary" onclick="closeModal()">Close</button></div></div>';
+    m.classList.add('show');
+    m.setAttribute('aria-hidden', 'false');
   }
   function cancelTransfer(id, i) {
     const d = decodeURIComponent(id);
@@ -648,7 +651,22 @@
   function startSell(id) {
     const g = state.tickets.find(x => x.id === decodeURIComponent(id));
     if (!g) return;
-    toast('Sell flow ready for connection');
+    const m = el('modal');
+    const options = g.tickets.map((t,i) => '<option value="' + i + '">Ticket ' + (i+1) + ' — Section ' + esc(t.section || '—') + ' / Row ' + esc(t.row || '—') + ' / Seat ' + esc(t.seat || '—') + '</option>').join('');
+    m.innerHTML = '<div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><span>SELL TICKETS</span><button class="close" onclick="closeModal()">Done</button></div><div class="sheet-body"><div class="transfer-row"><label>SELECT TICKET</label><select id="sellTicket" class="select">' + options + '</select></div><div class="transfer-row"><label>ASKING PRICE</label><input id="sellPrice" class="input" type="number" min="0" step="0.01" placeholder="Enter amount"></div><div class="workflow-notice">Marketplace connection is not configured. Fees, payout, eligibility and listing status cannot be verified. You can review your intended price, but this will not publish a listing or sell your ticket.</div><button class="primary" onclick="reviewSale(\\'' + encodeURIComponent(g.id) + '\\')">Review Price</button></div></div>';
+    m.classList.add('show');
+    m.setAttribute('aria-hidden', 'false');
+  }
+  function reviewSale(id) {
+    const g = state.tickets.find(x => x.id === decodeURIComponent(id));
+    const idx = Number(el('sellTicket')?.value || 0);
+    const price = Number(el('sellPrice')?.value);
+    if (!g || !g.tickets[idx] || !Number.isFinite(price) || price <= 0) { toast('Enter a valid asking price'); return; }
+    const m = el('modal');
+    const t = g.tickets[idx];
+    m.innerHTML = '<div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><span>REVIEW SALE</span><button class="close" onclick="startSell(\\'' + encodeURIComponent(g.id) + '\\')">Back</button></div><div class="sheet-body"><div class="workflow-summary"><strong>' + esc(g.eventName) + '</strong><p>Ticket ' + (idx+1) + ' · Section ' + esc(t.section || '—') + ' · Row ' + esc(t.row || '—') + ' · Seat ' + esc(t.seat || '—') + '</p><p>Intended asking price: <strong>' + esc(price.toFixed(2)) + '</strong></p><p>Marketplace fees: Not available<br>Estimated payout: Cannot be calculated</p></div><div class="workflow-notice">Review only. No listing has been created and no ticket has been sold.</div><button class="secondary" onclick="closeModal()">Close</button></div></div>';
+    m.classList.add('show');
+    m.setAttribute('aria-hidden', 'false');
   }
 
   function discover() {
@@ -951,7 +969,7 @@
   window.shareEvent = shareEvent;
   window.openTransfer = openTransfer;
   window.transferReady = transferReady;
-  window.submitTransfer = submitTransfer;
+  window.submitTransfer = submitTransfer;\n  window.confirmTransfer = confirmTransfer;\n  window.openUpgrade = openUpgrade;\n  window.reviewSale = reviewSale;
   window.cancelTransfer = cancelTransfer;
   window.startSell = startSell;
   window.discover = discover;
