@@ -1,15 +1,16 @@
 {
   "name": "TicketWAVES",
   "short_name": "TicketWAVES",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/Ticketmaster-frontend/",
+  "start_url": "/Ticketmaster-frontend/",
+  "scope": "/Ticketmaster-frontend/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "/Ticketmaster-frontend/T.png?v=20261206-2",
-      "sizes": "180x180",
+      "src": "/Ticketmaster-frontend/T.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
