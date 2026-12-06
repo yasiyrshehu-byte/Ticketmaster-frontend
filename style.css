@@ -1995,3 +1995,12 @@ html[data-theme="dark"] .workflow-summary { background:#20232b; color:#f4f4f5; b
   height: 20px;
   flex-basis: 20px;
 }
+
+/* Keep the event date/time close to the top edge of its overlapping tab. */
+.hero-info .hero-date-tab {
+  height: 24px;
+  min-height: 24px;
+  padding-top: 0;
+  padding-bottom: 0;
+  align-items: center;
+}
