@@ -217,27 +217,21 @@
 
   function bottom(active) {
     const items = [
-      ['/discover', '⌕', 'Discover'],
-      ['/for-you', '♥', 'For You'],
-      ['/my-tickets', '◇', 'My Tickets'],
-      ['/sell', '$', 'Sell'],
-      ['/account', '●', 'Account'],
+      ['/discover', 'Discover', '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="13.2" cy="13.2" r="9.1" fill="#DCE8F8" stroke="currentColor" stroke-width="2.5"/><path d="m20 20 8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="13.2" cy="13.2" r="4.3" fill="#EAF1FA"/></svg>'],
+      ['/for-you', 'For You', '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27.1 5.1 16.8C-1.2 10.8 7.7 2.3 14 8.1l2 1.9 2-1.9c6.3-5.8 15.2 2.7 8.9 8.7Z" fill="#C8C9CD"/><path d="M16 27.1 5.1 16.8C2.8 14.6 2.5 11.6 4 9.3c2.4-3.6 7.1-3.9 10-.9l2 1.9Z" fill="#AEB0B5"/></svg>'],
+      ['/my-tickets', 'My Tickets', '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><g transform="rotate(-11 18 18)"><path d="M12 3.8h17a2 2 0 0 1 2 2v7a3.2 3.2 0 0 0 0 6.4v7a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2v-7a3.2 3.2 0 0 0 0-6.4v-7a2 2 0 0 1 2-2Z" fill="#C8C9CD"/><path d="M7 8.5h17a2 2 0 0 1 2 2v5a3.2 3.2 0 0 0 0 6.4v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a3.2 3.2 0 0 0 0-6.4v-5a2 2 0 0 1 2-2Z" fill="#AEB0B5"/><path d="M12 12v13m4-13v13m4-13v13" stroke="#F4F4F5" stroke-width="1.3" stroke-dasharray="1.8 1.8"/></g></svg>'],
+      ['/sell', 'Sell', '<svg viewBox="0 0 36 32" aria-hidden="true" focusable="false"><path d="M5 5.5 29 3l2.5 21L7.5 26.5Z" fill="#C8C9CD"/><path d="M3.5 8 27.5 5.5 30 26.5 6 29Z" fill="#AEB0B5"/><path d="M8 11.5 24 9.8l1.2 12-16 1.7Z" fill="none" stroke="#F4F4F5" stroke-width="1.3"/><circle cx="16.5" cy="17.1" r="4.1" fill="#F4F4F5"/><circle cx="16.5" cy="17.1" r="2.1" fill="#AEB0B5"/><path d="m25.5 6 4-2.5v5.2M6 29l-3 1v-5" fill="none" stroke="#AEB0B5" stroke-width="1.4" stroke-linejoin="round"/></svg>'],
+      ['/account', 'Account', '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="10.2" r="6.1" fill="currentColor"/><path d="M4.2 27.8c.4-6.1 5.4-10.2 11.8-10.2s11.4 4.1 11.8 10.2c.1 1-.7 1.8-1.7 1.8H5.9c-1 0-1.8-.8-1.7-1.8Z" fill="currentColor"/></svg>']
     ];
     return (
-      '<nav class="bottom-nav">' +
-      items
-        .map(
-          i =>
-            '<button class="nav-item ' +            (i[0] === active ? 'active' : '') +
-            '" onclick="go(\'' +
-            i[0] +
-            '\')"><span class="nav-icon">' +
-            i[1] +
-            '</span><span class="nav-label">' +
-            i[2] +
-            '</span></button>'
-        )
-        .join('') +
+      '<nav class="bottom-nav" aria-label="Main navigation">' +
+      items.map((item, index) =>
+        '<button type="button" class="nav-item ' + (item[0] === active ? 'active' : '') +
+        '" aria-label="' + item[1] + '" onclick="go(\\'' + item[0] + '\\')">' +
+        '<span class="nav-icon">' + item[2] +
+        (index === 4 ? '<span class="nav-notification" aria-label="1 notification">1</span>' : '') +
+        '</span><span class="nav-label">' + item[1] + '</span></button>'
+      ).join('') +
       '</nav>'
     );
   }
