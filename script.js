@@ -96,6 +96,24 @@
   function save() {
     storageSet('localStorage', KEY, JSON.stringify(state));
   }
+  const THEME_KEY = 'ticketwaves_theme';
+  function currentTheme() {
+    return storageGet('localStorage', THEME_KEY) === 'dark' ? 'dark' : 'light';
+  }
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', currentTheme());
+    document.documentElement.style.colorScheme = currentTheme();
+  }
+  function themeControl() {
+    const dark = currentTheme() === 'dark';
+    return '<div class="theme-switcher"><span class="theme-switch-label">Appearance</span><button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Switch to ' + (dark ? 'light' : 'dark') + ' mode"><span class="theme-toggle-icon">' + (dark ? '☀' : '☾') + '</span><span>' + (dark ? 'Dark mode' : 'Light mode') + '</span><span class="theme-toggle-state">' + (dark ? 'On' : 'On') + '</span></button></div>';
+  }
+  function toggleTheme() {
+    storageSet('localStorage', THEME_KEY, currentTheme() === 'dark' ? 'light' : 'dark');
+    applyTheme();
+    main();
+  }
+
   function readSaved() {
     const keys = [KEY, ...LEGACY_KEYS];
     for (const k of keys) {
@@ -284,6 +302,7 @@
     toast('Country changed to ' + currentCountry()[2]);
   }
   function render(body, active) {
+    applyTheme();
     el('app').innerHTML =
       '<div class="app"><div class="shell">' +
       body +
@@ -934,6 +953,7 @@
     return myTickets();
   }
 
+  window.toggleTheme = toggleTheme;
   window.toggleTheme = toggleTheme;
   window.openCountryPicker = openCountryPicker;
   window.selectCountry = selectCountry;
