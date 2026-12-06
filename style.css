@@ -1819,3 +1819,123 @@ body {
 #app.theme-dark .transfer-actions { background:#20232b; border-color:#414550; }
 #app.theme-dark .discover-feed { background:linear-gradient(180deg,#00315f 0,#102e4d 420px,#111318 760px); }
 #app.theme-dark .feed-section { border-color:#383d48; }
+
+
+/* TicketWAVES appearance switch. Light mode preserves the original look. */
+.theme-switcher {
+  width: min(100% - 32px, 398px);
+  margin: 14px auto 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #dedee3;
+  border-radius: 12px;
+  background: #f5f5f7;
+  color: #171717;
+}
+.theme-switch-label { font-size: 13px; font-weight: 700; }
+.theme-toggle {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #c9c9ce;
+  border-radius: 999px;
+  background: #fff;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.theme-toggle-icon { font-size: 17px; line-height: 1; }
+.theme-toggle-state { padding: 3px 7px; border-radius: 999px; background: #e8e8ed; font-size: 10px; }
+html[data-theme="dark"], html[data-theme="dark"] body {
+  background: #090a0d;
+  color: #f4f4f5;
+  color-scheme: dark;
+}
+html[data-theme="dark"] .app,
+html[data-theme="dark"] .shell {
+  background: #111318;
+  color: #f4f4f5;
+}
+html[data-theme="dark"] .content,
+html[data-theme="dark"] .form,
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .event-list,
+html[data-theme="dark"] .extras,
+html[data-theme="dark"] .order,
+html[data-theme="dark"] .event-tabs {
+  background: #111318;
+  color: #f4f4f5;
+}
+html[data-theme="dark"] .header { background: #050608; }
+html[data-theme="dark"] .bottom-nav {
+  background: #17191f;
+  border-top-color: #343741;
+}
+html[data-theme="dark"] .nav-item { color: #a3a6b0; }
+html[data-theme="dark"] .nav-item.active { color: #78a5ff; }
+html[data-theme="dark"] .subnav { background: #090a0d; border-bottom-color: #343741; }
+html[data-theme="dark"] .subtab { color: #a3a6b0; }
+html[data-theme="dark"] .subtab.active { color: #fff; }
+html[data-theme="dark"] .empty,
+html[data-theme="dark"] .empty-title,
+html[data-theme="dark"] .order-num,
+html[data-theme="dark"] .dots,
+html[data-theme="dark"] .more-options,
+html[data-theme="dark"] .event-tab {
+  color: #f4f4f5;
+}
+html[data-theme="dark"] .event-tab,
+html[data-theme="dark"] .event-tabs { background: #111318; }
+html[data-theme="dark"] .event-tab { border-bottom-color: #555a66; }
+html[data-theme="dark"] .event-tab.active { border-bottom-color: #f4f4f5; }
+html[data-theme="dark"] .order-sub,
+html[data-theme="dark"] .empty-text { color: #a3a6b0; }
+html[data-theme="dark"] .field label,
+html[data-theme="dark"] .form label { color: #d4d5da; }
+html[data-theme="dark"] .input,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background: #20232b;
+  color: #f4f4f5;
+  border-color: #454956;
+}
+html[data-theme="dark"] .secondary,
+html[data-theme="dark"] .empty-btn {
+  background: #20232b;
+  color: #f4f4f5;
+  border-color: #555a66;
+}
+html[data-theme="dark"] .ticket-head,
+html[data-theme="dark"] .seats {
+  background: #292d36;
+  color: #f4f4f5;
+}
+html[data-theme="dark"] .seat-value { color: #f4f4f5; }
+html[data-theme="dark"] .seat-label { color: #b0b4bf; }
+html[data-theme="dark"] .theme-switcher {
+  background: #20232b;
+  border-color: #454956;
+  color: #f4f4f5;
+}
+html[data-theme="dark"] .theme-toggle {
+  background: #111318;
+  border-color: #555a66;
+  color: #f4f4f5;
+}
+html[data-theme="dark"] .theme-toggle-state { background: #343946; color: #f4f4f5; }
+html[data-theme="dark"] .for-you-lock-mark { background: #292d36; color: #fff; }
+html[data-theme="dark"] .for-you-lock p,
+html[data-theme="dark"] .for-you-lock-form label { color: #b0b4bf; }
+html[data-theme="dark"] .sheet { background: #17191f; color: #f4f4f5; }
+html[data-theme="dark"] .sheet-head,
+html[data-theme="dark"] .country-option { color: #f4f4f5; }
+html[data-theme="dark"] .country-option { background: #20232b; }
+html[data-theme="dark"] .modal { background: rgba(0,0,0,.72); }
