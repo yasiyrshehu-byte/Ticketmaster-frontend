@@ -1960,3 +1960,38 @@ html[data-theme="dark"] .modal { background: rgba(0,0,0,.72); }
 html[data-theme="dark"] .floating-ticket-actions { background:rgba(30,32,38,.97); border-color:#424650; }
 html[data-theme="dark"] .ticket-action-item.transfer { background:#252d3c; color:#f4f4f5; }
 html[data-theme="dark"] .workflow-summary { background:#20232b; color:#f4f4f5; border-color:#414550; }
+
+/* Compact event banner and View Tickets control — mobile ticket pages */
+.hero-info .hero-date-tab {
+  height: 38px;
+  min-height: 38px;
+  padding-right: 14px;
+  padding-left: 14px;
+}
+.hero-info .hero-main-content {
+  padding: 8px 14px 10px;
+}
+.hero-info .hero-name {
+  margin-bottom: 6px;
+  line-height: 1.16;
+}
+.hero-info .hero-meta {
+  padding-bottom: 0;
+  line-height: 1.2;
+}
+.hero-info .hero-count {
+  bottom: 9px;
+}
+.ticket-action button {
+  height: 42px;
+  min-height: 42px;
+  padding-top: 0;
+  padding-bottom: 0;
+  gap: 7px;
+  font-size: 16px;
+}
+.ticket-action .ticket-scan-icon {
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+}
