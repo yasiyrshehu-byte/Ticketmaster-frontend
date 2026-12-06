@@ -970,7 +970,8 @@
   window.openTransfer = openTransfer;
   window.transferReady = transferReady;
   window.submitTransfer = submitTransfer;\n  window.confirmTransfer = confirmTransfer;
-  window.openUpgrade = openUpgrade;\n  window.reviewSale = reviewSale;
+  window.openUpgrade = openUpgrade;
+  window.reviewSale = reviewSale;
   window.cancelTransfer = cancelTransfer;
   window.startSell = startSell;
   window.discover = discover;
