@@ -279,11 +279,12 @@
   }
   function render(body, active) {
     applyTheme();
+    const ticketDetailPage = route().startsWith('/event/');
     el('app').innerHTML =
       '<div class="app"><div class="shell">' +
       body +
       '</div>' +
-      bottom(active) +
+      (ticketDetailPage ? '' : bottom(active)) +
       '</div>';
     applyTheme();
   }
