@@ -1939,3 +1939,24 @@ html[data-theme="dark"] .sheet-head,
 html[data-theme="dark"] .country-option { color: #f4f4f5; }
 html[data-theme="dark"] .country-option { background: #20232b; }
 html[data-theme="dark"] .modal { background: rgba(0,0,0,.72); }
+
+
+/* Ticket detail action capsule, map and direction strip */
+.map { height:232px !important; background:#f7f7f2 !important; border-radius:0 !important; overflow:hidden; }
+.map iframe { width:100%; height:100%; border:0; display:block; }
+.directions { min-height:48px; display:flex !important; align-items:center; justify-content:center; gap:7px; width:100%; margin:0 0 18px; padding:13px 16px !important; background:#eeeeef !important; border:0 !important; color:#202124 !important; font-size:14px; font-weight:700; text-decoration:none; }
+.floating-ticket-actions { position:fixed; z-index:90; left:50%; bottom:calc(82px + env(safe-area-inset-bottom)); transform:translateX(-50%); width:236px; height:62px; display:grid; grid-template-columns:1fr 1.08fr 1fr; align-items:stretch; padding:4px; border:1px solid rgba(0,0,0,.08); border-radius:999px; background:rgba(255,255,255,.97); box-shadow:0 5px 22px rgba(0,0,0,.19); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+.ticket-action-item { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:3px 0; border:0; border-radius:999px; background:transparent; color:#aaaeb5; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ticket-action-item svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.ticket-action-item span { font-size:10px; line-height:1; font-weight:650; }
+.ticket-action-item.transfer { color:#202124; background:#f5f8ff; }
+.ticket-action-item.transfer svg { color:#0755D9; stroke-width:2.1; }
+.workflow-summary { padding:15px; margin:0 0 14px; border:1px solid #e1e2e6; border-radius:10px; background:#f7f7f8; color:#171717; font-size:14px; line-height:1.45; }
+.workflow-summary strong { font-size:15px; }
+.workflow-summary p { margin:8px 0 0; }
+.workflow-notice { margin:12px 0 16px; padding:12px 13px; border-radius:8px; background:#fff6e5; color:#6e4b12; font-size:12px; line-height:1.45; }
+@media (max-width:600px) { .floating-ticket-actions { bottom:calc(78px + env(safe-area-inset-bottom)); } }
+@media (min-width:700px) { .floating-ticket-actions { bottom:26px; } }
+html[data-theme="dark"] .floating-ticket-actions { background:rgba(30,32,38,.97); border-color:#424650; }
+html[data-theme="dark"] .ticket-action-item.transfer { background:#252d3c; color:#f4f4f5; }
+html[data-theme="dark"] .workflow-summary { background:#20232b; color:#f4f4f5; border-color:#414550; }
