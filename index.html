@@ -11,11 +11,19 @@
   <link rel="apple-touch-icon" sizes="180x180" href="logo-t.png">
   <link rel="manifest" href="manifest.webmanifest">
   <title>TicketWAVES</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app"><main style="min-height:100vh;background:#fff;color:#111;padding:48px 24px;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;text-align:center"><h1 style="margin:0 0 12px">TicketWAVES</h1><p id="boot-status">Loading your tickets…</p><p style="color:#666;font-size:13px">If this message remains, the app script did not start.</p></main></div>
   <div id="modal" class="modal" aria-hidden="true"></div>
-  <script src="script.js?v=12"></script>
+  <script>
+window.addEventListener('error',function(e){
+  if(e && e.filename){
+    var app=document.getElementById('app');
+    if(app) app.innerHTML='<main style="min-height:100vh;background:#fff;color:#111;padding:48px 24px;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;text-align:center"><h1>TicketWAVES</h1><p>The app could not start in this browser.</p><p style="color:#666;font-size:13px">Please reload this page. Error: '+String(e.message||'Script error').replace(/[&<>]/g,'')+'</p></main>';
+  }
+});
+</script>
+<script src="script.js?v=13" onerror="document.getElementById('boot-status').textContent='The TicketWAVES app file did not load. Please try again shortly.'"></script>
 </body>
 </html>
