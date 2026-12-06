@@ -2107,59 +2107,50 @@ html[data-theme="dark"] .nav-item.active,
 }
 
 
-/* Exact-size navigation specification: scale labels to fit five mobile columns. */
+/* Compact five-item bottom navigation: keep every label and icon small. */
 .bottom-nav {
-  height: calc(105px + env(safe-area-inset-bottom)) !important;
-  padding: 4px 0 calc(4px + env(safe-area-inset-bottom)) !important;
+  height: calc(72px + env(safe-area-inset-bottom)) !important;
+  padding: 5px 0 calc(5px + env(safe-area-inset-bottom)) !important;
   background: #FFFFFF !important;
-  border-top: 0 !important;
+  border-top: 1px solid #E7E7E9 !important;
 }
 .nav-item {
   color: #969696 !important;
   gap: 3px !important;
-  padding: 0 !important;
+  padding: 0 2px !important;
   overflow: visible !important;
 }
 .nav-item.active { color: #1654D9 !important; }
 .nav-icon {
-  width: clamp(42px, 18vw, 74px) !important;
-  height: clamp(42px, 18vw, 74px) !important;
-  flex: 0 0 clamp(42px, 18vw, 74px) !important;
+  width: 26px !important;
+  height: 26px !important;
+  flex: 0 0 26px !important;
 }
 .nav-icon svg { width: 100% !important; height: 100% !important; }
 .nav-item:not(.active) .nav-icon svg { color: #969696 !important; }
 .nav-item.active .nav-icon svg { color: #1654D9 !important; }
 .nav-label {
-  font-size: clamp(11px, 3.8vw, 30px) !important;
+  font-size: 10px !important;
   color: inherit !important;
   font-weight: 400 !important;
-  letter-spacing: -0.35px !important;
-  line-height: 1 !important;
+  letter-spacing: -0.2px !important;
+  line-height: 1.1 !important;
   white-space: nowrap !important;
 }
 .nav-item.active .nav-label { font-weight: 500 !important; }
 .nav-notification {
-  top: -1px !important;
+  top: -2px !important;
   right: -4px !important;
-  width: clamp(28px, 13.8vw, 54px) !important;
-  height: clamp(28px, 13.8vw, 54px) !important;
-  border: 0 !important;
+  width: 14px !important;
+  height: 14px !important;
+  border: 1px solid #FFFFFF !important;
   background: #FF0000 !important;
   color: #FFFFFF !important;
-  font-size: clamp(20px, 10vw, 40px) !important;
-  font-weight: 400 !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
   line-height: 1 !important;
 }
 @media (max-width: 360px) {
-  .nav-icon {
-    width: clamp(38px, 18vw, 64px) !important;
-    height: clamp(38px, 18vw, 64px) !important;
-    flex-basis: clamp(38px, 18vw, 64px) !important;
-  }
-  .nav-label { font-size: clamp(10px, 3.5vw, 13px) !important; }
-  .nav-notification {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 20px !important;
-  }
+  .nav-icon { width: 24px !important; height: 24px !important; flex-basis: 24px !important; }
+  .nav-label { font-size: 9px !important; }
 }
