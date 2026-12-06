@@ -1233,7 +1233,7 @@ body {
 }
 .event-header {
   top: 0;
-  height: 76px;
+  height: 48px;
   padding: 0 7%;
   background: linear-gradient(rgba(0, 0, 0, .28), transparent);
 }
