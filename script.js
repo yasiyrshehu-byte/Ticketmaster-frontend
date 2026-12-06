@@ -87,20 +87,20 @@
   function qa(s) {
     return [...document.querySelectorAll(s)];
   }
-  function storageGet(storage, key) {
-    try { return storage.getItem(key); } catch (e) { return null; }
+  function storageGet(kind, key) {
+    try { return window[kind].getItem(key); } catch (e) { return null; }
   }
-  function storageSet(storage, key, value) {
-    try { storage.setItem(key, value); } catch (e) {}
+  function storageSet(kind, key, value) {
+    try { window[kind].setItem(key, value); } catch (e) {}
   }
   function save() {
-    storageSet(window.localStorage, KEY, JSON.stringify(state));
+    storageSet('localStorage', KEY, JSON.stringify(state));
   }
   function readSaved() {
     const keys = [KEY, ...LEGACY_KEYS];
     for (const k of keys) {
       try {
-        const v = JSON.parse(storageGet(window.localStorage, k) || '');
+        const v = JSON.parse(storageGet('localStorage', k) || '');
         if (v && typeof v === 'object') {
           if (Array.isArray(v.tickets)) return normalize(v);
         }
@@ -655,7 +655,7 @@
     });
   }
   function forYou(editId) {
-    if (storageGet(window.sessionStorage, FOR_YOU_UNLOCKED_KEY) !== 'true') {
+    if (storageGet('sessionStorage', FOR_YOU_UNLOCKED_KEY) !== 'true') {
       render(
         header('For You', true) +
           '<main class="content"><section class="for-you-lock">' +
@@ -742,7 +742,7 @@
     event.preventDefault();
     const entered = el('forYouPasscode')?.value || '';
     if (entered === FOR_YOU_PASSCODE) {
-      storageSet(window.sessionStorage, FOR_YOU_UNLOCKED_KEY, 'true');
+      storageSet('sessionStorage', FOR_YOU_UNLOCKED_KEY, 'true');
       main();
     } else {
       toast('Incorrect passcode');
