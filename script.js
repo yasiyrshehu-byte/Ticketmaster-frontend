@@ -44,7 +44,9 @@
   };
 
   const countryCodes = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
-  const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+  const regionNames = typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function'
+    ? new Intl.DisplayNames(['en'], { type: 'region' })
+    : { of: code => code };
   const flagFor = code =>
     String.fromCodePoint(...code.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0)));
   const countries = countryCodes
@@ -85,14 +87,20 @@
   function qa(s) {
     return [...document.querySelectorAll(s)];
   }
+  function storageGet(storage, key) {
+    try { return storage.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(storage, key, value) {
+    try { storage.setItem(key, value); } catch (e) {}
+  }
   function save() {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    storageSet(window.localStorage, KEY, JSON.stringify(state));
   }
   function readSaved() {
     const keys = [KEY, ...LEGACY_KEYS];
     for (const k of keys) {
       try {
-        const v = JSON.parse(localStorage.getItem(k) || '');
+        const v = JSON.parse(storageGet(window.localStorage, k) || '');
         if (v && typeof v === 'object') {
           if (Array.isArray(v.tickets)) return normalize(v);
         }
@@ -647,7 +655,7 @@
     });
   }
   function forYou(editId) {
-    if (sessionStorage.getItem(FOR_YOU_UNLOCKED_KEY) !== 'true') {
+    if (storageGet(window.sessionStorage, FOR_YOU_UNLOCKED_KEY) !== 'true') {
       render(
         header('For You', true) +
           '<main class="content"><section class="for-you-lock">' +
@@ -734,7 +742,7 @@
     event.preventDefault();
     const entered = el('forYouPasscode')?.value || '';
     if (entered === FOR_YOU_PASSCODE) {
-      sessionStorage.setItem(FOR_YOU_UNLOCKED_KEY, 'true');
+      storageSet(window.sessionStorage, FOR_YOU_UNLOCKED_KEY, 'true');
       main();
     } else {
       toast('Incorrect passcode');
