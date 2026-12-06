@@ -1739,3 +1739,83 @@ body {
   transform-origin: center;
   line-height: 1;
 }
+
+
+/* TicketWAVES appearance switch: persisted light/dark themes */
+.theme-control {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin:16px; padding:14px; border:1px solid #d7d7dc; border-radius:10px;
+  background:#fff; color:#171717;
+}
+.theme-control span { display:flex; flex-direction:column; gap:4px; }
+.theme-control strong { font-size:14px; font-weight:800; }
+.theme-control small { color:#73737a; font-size:11px; }
+.theme-toggle {
+  flex:0 0 auto; min-height:40px; padding:0 13px; border-radius:8px;
+  background:#111; color:#fff; font-size:12px; font-weight:800; cursor:pointer;
+}
+#app.theme-dark { color-scheme:dark; }
+#app.theme-dark .app,
+#app.theme-dark .shell { background:#111318; color:#f4f4f6; }
+#app.theme-dark .header,
+#app.theme-dark .subnav { background:#050506; }
+#app.theme-dark .content,
+#app.theme-dark .form,
+#app.theme-dark .discover-page,
+#app.theme-dark .discover-feed,
+#app.theme-dark .account-content { background:#111318; color:#f4f4f6; }
+#app.theme-dark .empty,
+#app.theme-dark .empty-title,
+#app.theme-dark .order-num,
+#app.theme-dark .dots,
+#app.theme-dark .more-options,
+#app.theme-dark .feed-section,
+#app.theme-dark .account-section,
+#app.theme-dark .account-row { color:#f4f4f6; }
+#app.theme-dark .empty-title { color:#fff; }
+#app.theme-dark .empty-icon { background:#f4f4f6; color:#111318; }
+#app.theme-dark .empty-btn,
+#app.theme-dark .search,
+#app.theme-dark .input,
+#app.theme-dark .textarea,
+#app.theme-dark .select,
+#app.theme-dark .list-card,
+#app.theme-dark .entry-card,
+#app.theme-dark .got-card,
+#app.theme-dark .sheet,
+#app.theme-dark .theme-control {
+  background:#20232b; color:#f4f4f6; border-color:#414550;
+}
+#app.theme-dark .input::placeholder,
+#app.theme-dark .textarea::placeholder,
+#app.theme-dark .search::placeholder { color:#a6a9b2; }
+#app.theme-dark .field label,
+#app.theme-dark .transfer-row label,
+#app.theme-dark .list-card p,
+#app.theme-dark .share p { color:#b8bbc4; }
+#app.theme-dark .secondary,
+#app.theme-dark .wallet { color:#f4f4f6; border-color:#555b68; }
+#app.theme-dark .bottom-nav { background:#090a0d; border-color:#343741; }
+#app.theme-dark .event-list { background:#111318; }
+#app.theme-dark .event-card,
+#app.theme-dark .event-copy { background:#20232b; }
+#app.theme-dark .event-tabs,
+#app.theme-dark .event-tab,
+#app.theme-dark .order,
+#app.theme-dark .extras,
+#app.theme-dark .map-actions,
+#app.theme-dark .directions { background:#151820; color:#f4f4f6; border-color:#383d48; }
+#app.theme-dark .ticket-head,
+#app.theme-dark .seats { background:#292e38; color:#f4f4f6; }
+#app.theme-dark .seat-value,
+#app.theme-dark .event-tab { color:#f4f4f6; }
+#app.theme-dark .seat-label,
+#app.theme-dark .order-sub,
+#app.theme-dark .extras h2 { color:#b8bbc4; }
+#app.theme-dark .theme-control { border-color:#414550; }
+#app.theme-dark .theme-control small { color:#b8bbc4; }
+#app.theme-dark .theme-toggle { background:#f4f4f6; color:#111318; }
+#app.theme-dark .country-option { background:#20232b; color:#f4f4f6; border-color:#414550; }
+#app.theme-dark .transfer-actions { background:#20232b; border-color:#414550; }
+#app.theme-dark .discover-feed { background:linear-gradient(180deg,#00315f 0,#102e4d 420px,#111318 760px); }
+#app.theme-dark .feed-section { border-color:#383d48; }
