@@ -2154,3 +2154,16 @@ html[data-theme="dark"] .nav-item.active,
   .nav-icon { width: 24px !important; height: 24px !important; flex-basis: 24px !important; }
   .nav-label { font-size: 9px !important; }
 }
+
+
+/* Final compact navigation labels: reduce all five bottom-nav names only. */
+.bottom-nav .nav-label {
+  font-size: 8px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.18px !important;
+  line-height: 1 !important;
+}
+.bottom-nav .nav-item.active .nav-label { font-weight: 500 !important; }
+@media (max-width: 360px) {
+  .bottom-nav .nav-label { font-size: 7.5px !important; }
+}
