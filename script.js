@@ -222,8 +222,8 @@
   }
   function countryButton() {
     const country = currentCountry();
-    return '<button class="country-picker-trigger" onclick="openCountryPicker()" aria-label="Change country"><span class="country-flag">' +
-      country[1] + '</span></button>';
+    return '<button class="country-picker-trigger" onclick="openCountryPicker()" aria-label="Change country"><span class="country-flag"><span class="country-flag-inner">' +
+      country[1] + '</span></span></button>';
   }
   function header(title, back = true) {
     const showCountry = title === 'Discover' || title === 'My Events';
@@ -231,7 +231,7 @@
       '<header class="header ' + (title === '' ? 'event-header' : '') + '"><div class="left">' +
       (back ? '<button class="back" onclick="history.back()">‹</button>' : '') +
       '</div><div class="title">' +
-      esc(title) + (showCountry ? countryButton() : '') +
+      esc(title) + (showCountry && title !== 'Discover' ? countryButton() : '') +
       '</div><div class="right">' +
       (title === 'My Events' ? '<button class="help" onclick="showHelp()">Help</button>' :
         title === 'Discover' ? countryButton() : '<button class="help" onclick="showHelp()">Help</button>') +
