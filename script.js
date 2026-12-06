@@ -180,7 +180,7 @@
     storageSet('localStorage', THEME_KEY, currentTheme() === 'dark' ? 'light' : 'dark');
     applyTheme();
   }
-  function themeToggle() {
+  function themeControl() {
     return '<div class="theme-control"><span><strong>Appearance</strong><small>Choose how TicketWAVES looks</small></span><button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-pressed="' + (currentTheme() === 'dark' ? 'true' : 'false') + '">' + (currentTheme() === 'dark' ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode') + '</button></div>';
   }
 
@@ -699,7 +699,7 @@
     if (storageGet('sessionStorage', FOR_YOU_UNLOCKED_KEY) !== 'true') {
       render(
         header('For You', true) +
-          '<main class="content">' + themeToggle() + '<section class="for-you-lock">' +
+          '<main class="content">' + themeControl() + '<section class="for-you-lock">' +
           '<div class="for-you-lock-mark">🔒</div>' +
           '<h1>For You</h1><p>Enter your passcode to continue.</p>' +
           '<form class="for-you-lock-form" onsubmit="unlockForYou(event)">' +
@@ -731,7 +731,7 @@
     };
     render(
       header(editing ? 'Edit Event' : 'For You', true) +
-        themeToggle() +
+        themeControl() +
         '<form class="form" onsubmit="saveEvent(event,\'' +
         (editing ? encodeURIComponent(editing.id) : '') +
         '\')">' +
