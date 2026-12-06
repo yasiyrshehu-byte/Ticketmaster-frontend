@@ -969,7 +969,8 @@
   window.shareEvent = shareEvent;
   window.openTransfer = openTransfer;
   window.transferReady = transferReady;
-  window.submitTransfer = submitTransfer;\n  window.confirmTransfer = confirmTransfer;
+  window.submitTransfer = submitTransfer;
+  window.confirmTransfer = confirmTransfer;
   window.openUpgrade = openUpgrade;
   window.reviewSale = reviewSale;
   window.cancelTransfer = cancelTransfer;
