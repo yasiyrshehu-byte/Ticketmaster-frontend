@@ -227,7 +227,7 @@
       '<nav class="bottom-nav" aria-label="Main navigation">' +
       items.map((item, index) =>
         '<button type="button" class="nav-item ' + (item[0] === active ? 'active' : '') +
-        '" aria-label="' + item[1] + '" onclick="go(\\'' + item[0] + '\\')">' +
+        '" aria-label="' + item[1] + '" data-route="' + item[0] + '" onclick="go(this.dataset.route)">' +
         '<span class="nav-icon">' + item[2] +
         (index === 4 ? '<span class="nav-notification" aria-label="1 notification">1</span>' : '') +
         '</span><span class="nav-label">' + item[1] + '</span></button>'
