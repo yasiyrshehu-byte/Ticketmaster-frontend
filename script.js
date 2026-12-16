@@ -91,10 +91,21 @@
     try { return window[kind].getItem(key); } catch (e) { return null; }
   }
   function storageSet(kind, key, value) {
-    try { window[kind].setItem(key, value); } catch (e) {}
+    try {
+      window[kind].setItem(key, value);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
   function save() {
-    storageSet('localStorage', KEY, JSON.stringify(state));
+    try {
+      const serialized = JSON.stringify(state);
+      if (!storageSet('localStorage', KEY, serialized)) return false;
+      return storageGet('localStorage', KEY) === serialized;
+    } catch (e) {
+      return false;
+    }
   }
   function readSaved() {
     const keys = [KEY, ...LEGACY_KEYS];
@@ -824,14 +835,27 @@
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      const p = el('imagePreview');
-      if (p)
-        p.innerHTML =
-          '<img src="' +
-          reader.result +
-          '" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-top:8px">';
-      window.__pickedImage = reader.result;
+      const source = new Image();
+      source.onload = () => {
+        try {
+          const maxSide = 1400;
+          const scale = Math.min(1, maxSide / Math.max(source.width, source.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(source.width * scale));
+          canvas.height = Math.max(1, Math.round(source.height * scale));
+          canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.76);
+          const p = el('imagePreview');
+          if (p) p.innerHTML = '<img src="' + compressed + '" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-top:8px">';
+          window.__pickedImage = compressed;
+        } catch (err) {
+          toast('Could not process this image. Please try another one.');
+        }
+      };
+      source.onerror = () => toast('Could not read this image. Please try another one.');
+      source.src = reader.result;
     };
+    reader.onerror = () => toast('Could not read this image. Please try another one.');
     reader.readAsDataURL(file);
   }
   function saveEvent(e, id) {
@@ -867,12 +891,25 @@
             },
           ],
     };
-    if (id) {      const d = decodeURIComponent(id),
-        i = state.tickets.findIndex(x => x.id === d);
-      if (i >= 0) state.tickets[i] = Object.assign({ id: d }, data);
-    } else state.tickets.push(Object.assign({ id: uid('event') }, data));
+    const previousTickets = state.tickets.slice();
+    if (id) {
+      const d = decodeURIComponent(id);
+      const i = state.tickets.findIndex(x => x.id === d);
+      if (i < 0) {
+        toast('This event could not be found. Your changes were not saved.');
+        return;
+      }
+      state.tickets[i] = Object.assign({ id: d }, data);
+    } else {
+      state.tickets.push(Object.assign({ id: uid('event') }, data));
+    }
+    if (!save()) {
+      state.tickets = previousTickets;
+      toast('Save failed: your browser storage is full or unavailable. Try a smaller image and save again.');
+      return;
+    }
     window.__pickedImage = null;
-    save();
+    toast('Changes saved');
     go('/my-tickets');
   }
   function editEvent(id) {
