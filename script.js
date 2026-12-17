@@ -127,6 +127,7 @@
           id: t.id || uid('event'),
           eventName: t.eventName || 'Your Event',
           artistName: t.artistName || '',
+          ticketType: t.ticketType || t.type || '',
           venue: t.venue || 'Your Venue',
           location: t.location || '',
           date: t.date || '',
@@ -138,6 +139,7 @@
           tickets: Array.isArray(t.tickets)
             ? t.tickets.map(x => ({
                 id: x.id || uid('seat'),
+                ticketType: x.ticketType || x.type || '',
                 section: x.section || '',
                 row: x.row || '',
                 seat: x.seat || '',
