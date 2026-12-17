@@ -2197,3 +2197,214 @@ html[data-theme="dark"] .nav-item.active,
   .nav-label { font-size: 9px !important; }
 }
 
+
+
+/* Full-screen immersive individual ticket view */
+.immersive-ticket-modal {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  background: #000 !important;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.immersive-ticket {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 540px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #fff;
+}
+.immersive-ticket-header {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: max(14px, env(safe-area-inset-top)) 18px 14px;
+  background: #050505;
+  color: #fff;
+}
+.immersive-ticket-close {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 48px;
+  padding: 0;
+  color: #fff;
+  font-size: 46px;
+  font-weight: 200;
+  line-height: 1;
+  cursor: pointer;
+}
+.immersive-ticket-heading {
+  min-width: 0;
+  flex: 1;
+}
+.immersive-ticket-event {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(18px, 5vw, 25px);
+  line-height: 1.15;
+  font-weight: 850;
+}
+.immersive-ticket-subtitle {
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(12px, 3.5vw, 16px);
+  line-height: 1.2;
+  font-weight: 550;
+  color: #f2f2f2;
+}
+.immersive-ticket-scene {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background-image: linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.16) 40%, rgba(0,0,0,.28)), var(--ticket-photo);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  touch-action: pan-y;
+  user-select: none;
+}
+.immersive-ticket-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.14) 46%, rgba(0,0,0,.30));
+  pointer-events: none;
+}
+.immersive-ticket-info {
+  position: absolute;
+  z-index: 1;
+  top: 24%;
+  left: 0;
+  width: 100%;
+  padding: 0 22px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 9px rgba(0,0,0,.38);
+}
+.immersive-ticket-info h1 {
+  margin: 0 0 clamp(54px, 13vh, 105px);
+  font-size: clamp(27px, 7vw, 38px);
+  line-height: 1.12;
+  font-weight: 850;
+}
+.immersive-ticket-seats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  align-items: center;
+  gap: 8px;
+}
+.immersive-ticket-seats > div { display: flex; flex-direction: column; align-items: center; }
+.immersive-ticket-seats span {
+  font-size: clamp(15px, 4vw, 20px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+.immersive-ticket-seats strong {
+  margin-top: 5px;
+  font-size: clamp(29px, 8vw, 43px);
+  line-height: 1;
+  font-weight: 850;
+}
+.immersive-ticket-code-panel {
+  position: absolute;
+  z-index: 2;
+  left: 5.5%;
+  right: 5.5%;
+  bottom: max(9%, calc(env(safe-area-inset-bottom) + 22px));
+  padding: 13px 13px 15px;
+  border-radius: 17px;
+  background: #fff;
+  color: #101323;
+  box-shadow: 0 8px 26px rgba(0, 98, 255, .22);
+}
+.immersive-ticket-barcode {
+  position: relative;
+  width: 100%;
+  height: clamp(64px, 17vw, 88px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+}
+.ticket-barcode-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.immersive-ticket-beam {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: #27c9ff;
+  box-shadow: 0 0 3px 1px #fff, 0 0 8px 3px rgba(0,174,255,.95), 0 0 17px 7px rgba(0,115,255,.65), 0 0 28px 12px rgba(0,105,255,.28);
+  transform: translateX(0);
+  animation: immersive-ticket-scan 2.8s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: transform;
+}
+@keyframes immersive-ticket-scan {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% - 2px)); }
+}
+.immersive-ticket-security {
+  padding: 9px 2px 0;
+  text-align: center;
+  color: #101323;
+  font-size: clamp(15px, 4.2vw, 20px);
+  line-height: 1.2;
+  font-weight: 850;
+}
+.immersive-ticket-position {
+  position: absolute;
+  z-index: 3;
+  bottom: max(3%, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,.92);
+  font-size: 12px;
+  font-weight: 750;
+  text-shadow: 0 1px 5px #000;
+}
+.immersive-ticket-nav {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  width: 34px;
+  height: 48px;
+  transform: translateY(-50%);
+  border-radius: 22px;
+  background: rgba(0,0,0,.28);
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+.immersive-ticket-prev { left: 7px; }
+.immersive-ticket-next { right: 7px; }
+@media (max-height: 680px) {
+  .immersive-ticket-info { top: 16%; }
+  .immersive-ticket-info h1 { margin-bottom: 7vh; }
+  .immersive-ticket-code-panel { bottom: max(7%, calc(env(safe-area-inset-bottom) + 16px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .immersive-ticket-beam { animation-duration: 8s; }
+}
