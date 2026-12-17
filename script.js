@@ -537,7 +537,7 @@
           '<header class="immersive-ticket-header">' +
             '<button class="immersive-ticket-close" type="button" aria-label="Close ticket">×</button>' +
             '<div class="immersive-ticket-heading"><div class="immersive-ticket-event">' + esc(eventTitle) + '</div>' +
-            '<div class="immersive-ticket-subtitle">' + esc([date, time, g.venue || ''].filter(Boolean).join(' • ')) + '</div></div>' +
+            '<div class="immersive-ticket-subtitle">' + esc([date, time].filter(Boolean).join(' • ') + (g.venue ? (date || time ? ' - ' : '') + g.venue : '')) + '</div></div>' +
           '</header>' +
           '<div class="immersive-ticket-scene" style="--ticket-photo:url(&quot;' + esc(g.image || FALLBACK) + '&quot;)">' +
             '<div class="immersive-ticket-shade"></div>' +
