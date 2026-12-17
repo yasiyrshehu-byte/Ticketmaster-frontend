@@ -491,41 +491,93 @@
   function viewTickets(id) {
     const g = state.tickets.find(x => x.id === decodeURIComponent(id));
     if (!g) return;
+    const tickets = Array.isArray(g.tickets) ? g.tickets : [];
+    if (!tickets.length) {
+      toast('No individual tickets are attached to this event yet.');
+      return;
+    }
     const m = el('modal');
-    const cards = g.tickets
-      .map(
-        (t, i) =>
-          '<div class="entry-card"><div class="entry-blue">' +
-          '<div class="entry-name">' +
-          esc(g.eventName) +
+    let activeIndex = 0;
+
+    function displayDate(value) {
+      if (!value) return '';
+      const d = new Date(value + (String(value).length === 10 ? 'T12:00:00' : ''));
+      if (Number.isNaN(d.getTime())) return String(value);
+      return new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' }).format(d);
+    }
+    function barcodeMarkup(value) {
+      const token = String(value || '');
+      let seed = 2166136261;
+      for (let i = 0; i < token.length; i++) {
+        seed ^= token.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+      let x = 8;
+      let bars = '';
+      for (let i = 0; i < 116; i++) {
+        seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+        const width = 1 + (Math.abs(seed) % 3);
+        if (i % 2 === 0) bars += '<rect x="' + x + '" y="0" width="' + width + '" height="58" fill="#080808"/>';
+        x += width + 1;
+      }
+      bars += '<rect x="2" y="0" width="5" height="58" fill="#080808"/><rect x="' + (x + 2) + '" y="0" width="5" height="58" fill="#080808"/>';
+      return '<svg class="ticket-barcode-art" viewBox="0 0 ' + (x + 12) + ' 58" preserveAspectRatio="none" role="img" aria-label="Ticket credential barcode">' + bars + '</svg>';
+    }
+    function render() {
+      const t = tickets[activeIndex];
+      const eventTitle = g.eventName || g.artistName || 'Your Event';
+      const date = displayDate(g.date);
+      const time = g.time || '';
+      const ticketType = t.ticketType || t.type || g.ticketType || g.extraInfo || 'Standard Ticket';
+      const credential = t.barcode || t.credential || t.id || (g.order + '-' + (activeIndex + 1));
+      m.innerHTML =
+        '<section class="immersive-ticket" aria-label="Ticket ' + (activeIndex + 1) + ' of ' + tickets.length + '">' +
+          '<header class="immersive-ticket-header">' +
+            '<button class="immersive-ticket-close" type="button" aria-label="Close ticket">×</button>' +
+            '<div class="immersive-ticket-heading"><div class="immersive-ticket-event">' + esc(eventTitle) + '</div>' +
+            '<div class="immersive-ticket-subtitle">' + esc([date, time, g.venue || ''].filter(Boolean).join(' • ')) + '</div></div>' +
+          '</header>' +
+          '<div class="immersive-ticket-scene" style="--ticket-photo:url(&quot;' + esc(g.image || FALLBACK) + '&quot;)">' +
+            '<div class="immersive-ticket-shade"></div>' +
+            '<div class="immersive-ticket-info">' +
+              '<h1>' + esc(ticketType) + '</h1>' +
+              '<div class="immersive-ticket-seats">' +
+                '<div><span>SEC</span><strong>' + esc(t.section || '—') + '</strong></div>' +
+                '<div><span>ROW</span><strong>' + esc(t.row || '—') + '</strong></div>' +
+                '<div><span>SEAT</span><strong>' + esc(t.seat || '—') + '</strong></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="immersive-ticket-code-panel">' +
+              '<div class="immersive-ticket-barcode">' + barcodeMarkup(credential) + '<span class="immersive-ticket-beam"></span></div>' +
+              '<div class="immersive-ticket-security">Screenshots won’t get you in.</div>' +
+            '</div>' +
+            '<div class="immersive-ticket-position">' + (activeIndex + 1) + ' of ' + tickets.length + '</div>' +
+            (tickets.length > 1 ? '<button class="immersive-ticket-nav immersive-ticket-prev" type="button" aria-label="Previous ticket">‹</button><button class="immersive-ticket-nav immersive-ticket-next" type="button" aria-label="Next ticket">›</button>' : '') +
           '</div>' +
-          '<div class="entry-grid"><div><span>SEC</span><strong>' +
-          esc(t.section || '—') +
-          '</strong></div><div><span>ROW</span><strong>' +
-          esc(t.row || '—') +
-          '</strong></div><div><span>SEAT</span><strong>' +
-          esc(t.seat || '—') +
-          '</strong></div></div>' +
-          '<div class="entry-venue">' +
-          esc(g.venue) +
-          (g.location ? ' • ' + esc(g.location) : '') +
-          '</div>' +
-          '</div><div class="barcode"></div><div class="barcode-number">' +
-          esc(t.barcode || g.order || '') +
-          '</div><button class="wallet" onclick="toast(\'Wallet action ready to connect\')">Add to Wallet</button><div class="qr-note">Entry code appears only in View Tickets.</div></div>'
-      )
-      .join('');
-    m.innerHTML =
-      '<div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><span>' +
-      g.tickets.length +
-      ' Ticket' +
-      (g.tickets.length === 1 ? '' : 's') +
-      '</span><button class="close" onclick="closeModal()">Done</button></div><div class="entry-wrap">' +
-      cards +
-      '</div></div>';
-    m.classList.add('show');
+        '</section>';
+      m.querySelector('.immersive-ticket-close').addEventListener('click', closeModal);
+      const prev = m.querySelector('.immersive-ticket-prev');
+      const next = m.querySelector('.immersive-ticket-next');
+      if (prev) prev.addEventListener('click', () => { activeIndex = (activeIndex - 1 + tickets.length) % tickets.length; render(); });
+      if (next) next.addEventListener('click', () => { activeIndex = (activeIndex + 1) % tickets.length; render(); });
+      const scene = m.querySelector('.immersive-ticket-scene');
+      let startX = null;
+      scene.addEventListener('pointerdown', e => { startX = e.clientX; });
+      scene.addEventListener('pointerup', e => {
+        if (startX === null) return;
+        const delta = e.clientX - startX;
+        startX = null;
+        if (Math.abs(delta) < 45 || tickets.length < 2) return;
+        activeIndex = delta < 0 ? Math.min(tickets.length - 1, activeIndex + 1) : Math.max(0, activeIndex - 1);
+        render();
+      });
+      scene.addEventListener('pointercancel', () => { startX = null; });
+    }
+    render();
+    m.className = 'modal show immersive-ticket-modal';
     m.setAttribute('aria-hidden', 'false');
   }
+
   function closeModal() {
     const m = el('modal');
     m.className = 'modal';
