@@ -790,6 +790,45 @@ body {
     #fff 11px 13px
   );
 }
+
+/* Premium vertical blue barcode scanner — only the beam moves. */
+.barcode {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.barcode::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: #35caff;
+  box-shadow:
+    0 0 3px 1px rgba(53, 202, 255, 0.95),
+    0 0 8px 3px rgba(0, 153, 255, 0.8),
+    0 0 18px 7px rgba(0, 105, 255, 0.48),
+    0 0 30px 11px rgba(0, 105, 255, 0.2);
+  transform: translateX(0);
+  animation: barcode-blue-scan 2.8s ease-in-out infinite alternate;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes barcode-blue-scan {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% - 2px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barcode::after {
+    animation-duration: 8s;
+  }
+}
 .barcode-number {
   text-align: center;
   font-size: 11px;
