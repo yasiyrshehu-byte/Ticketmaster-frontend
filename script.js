@@ -518,23 +518,30 @@
         seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
         return (seed >>> 0) / 4294967296;
       }
-      const width = 300, height = 58, rows = 8, cellH = 7;
+      const width = 300, height = 58;
       let shapes = '';
-      for (let col = 0; col < 137; col++) {
-        const moduleW = random() > .78 ? 3 : 2;
-        for (let row = 0; row < rows; row++) {
-          const chance = row === 0 || row === rows - 1 ? .57 : .63;
-          if (random() < chance) {
-            const extra = random() > .82 ? 1 : 0;
-            shapes += '<rect x="' + (13 + col * 2) + '" y="' + (row * cellH) + '" width="' + (moduleW + extra) + '" height="' + (cellH - 1) + '" fill="#080808"/>';
+      let x = 20;
+      while (x < 280) {
+        const barW = random() > .76 ? 3 : (random() > .45 ? 2 : 1);
+        const gap = random() > .82 ? 2 : 1;
+        if (random() > .13) {
+          const y = random() > .86 ? Math.floor(random() * 5) : 0;
+          const h = random() > .86 ? height - y - Math.floor(random() * 5) : height;
+          shapes += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" fill="#080808"/>';
+          if (barW > 1 && random() > .78) {
+            const cutY = 12 + Math.floor(random() * 30);
+            shapes += '<rect x="' + x + '" y="' + cutY + '" width="' + barW + '" height="2" fill="#fff"/>';
           }
         }
+        x += barW + gap;
       }
+      // Distinctive thick outer guards and fine companion bars.
       shapes += '<rect x="1" y="0" width="7" height="58" fill="#080808"/>';
       shapes += '<rect x="10" y="0" width="2" height="58" fill="#080808"/>';
       shapes += '<rect x="14" y="0" width="2" height="58" fill="#080808"/>';
-      shapes += '<rect x="286" y="0" width="7" height="58" fill="#080808"/>';
-      shapes += '<rect x="296" y="0" width="2" height="58" fill="#080808"/>';
+      shapes += '<rect x="284" y="0" width="7" height="58" fill="#080808"/>';
+      shapes += '<rect x="294" y="0" width="2" height="58" fill="#080808"/>';
+      shapes += '<rect x="298" y="0" width="1" height="58" fill="#080808"/>';
       return '<svg class="ticket-barcode-art" viewBox="0 0 ' + width + ' ' + height + '" preserveAspectRatio="none" role="img" aria-label="Ticket barcode pattern">' + shapes + '</svg>';
     }
     function render() {
