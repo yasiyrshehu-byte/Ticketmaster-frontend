@@ -514,16 +514,28 @@
         seed ^= token.charCodeAt(i);
         seed = Math.imul(seed, 16777619);
       }
-      let x = 8;
-      let bars = '';
-      for (let i = 0; i < 116; i++) {
+      function random() {
         seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
-        const width = 1 + (Math.abs(seed) % 3);
-        if (i % 2 === 0) bars += '<rect x="' + x + '" y="0" width="' + width + '" height="58" fill="#080808"/>';
-        x += width + 1;
+        return (seed >>> 0) / 4294967296;
       }
-      bars += '<rect x="2" y="0" width="5" height="58" fill="#080808"/><rect x="' + (x + 2) + '" y="0" width="5" height="58" fill="#080808"/>';
-      return '<svg class="ticket-barcode-art" viewBox="0 0 ' + (x + 12) + ' 58" preserveAspectRatio="none" role="img" aria-label="Ticket credential barcode">' + bars + '</svg>';
+      const width = 300, height = 58, rows = 8, cellH = 7;
+      let shapes = '';
+      for (let col = 0; col < 137; col++) {
+        const moduleW = random() > .78 ? 3 : 2;
+        for (let row = 0; row < rows; row++) {
+          const chance = row === 0 || row === rows - 1 ? .57 : .63;
+          if (random() < chance) {
+            const extra = random() > .82 ? 1 : 0;
+            shapes += '<rect x="' + (13 + col * 2) + '" y="' + (row * cellH) + '" width="' + (moduleW + extra) + '" height="' + (cellH - 1) + '" fill="#080808"/>';
+          }
+        }
+      }
+      shapes += '<rect x="1" y="0" width="7" height="58" fill="#080808"/>';
+      shapes += '<rect x="10" y="0" width="2" height="58" fill="#080808"/>';
+      shapes += '<rect x="14" y="0" width="2" height="58" fill="#080808"/>';
+      shapes += '<rect x="286" y="0" width="7" height="58" fill="#080808"/>';
+      shapes += '<rect x="296" y="0" width="2" height="58" fill="#080808"/>';
+      return '<svg class="ticket-barcode-art" viewBox="0 0 ' + width + ' ' + height + '" preserveAspectRatio="none" role="img" aria-label="Ticket barcode pattern">' + shapes + '</svg>';
     }
     function render() {
       const t = tickets[activeIndex];
