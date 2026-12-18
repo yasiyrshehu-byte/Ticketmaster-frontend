@@ -2403,3 +2403,48 @@ html[data-theme="dark"] .nav-item.active,
 @media (prefers-reduced-motion: reduce) {
   .immersive-ticket-beam { animation-duration: 8s; }
 }
+
+
+/* Keep Google's automatic translation engine active while removing every
+   visible Google Translate toolbar, banner, badge, popup and injected frame. */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.goog-te-menu-frame,
+.goog-te-gadget,
+.goog-te-gadget-simple,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-te-spinner-pos,
+#google_translate_element,
+#goog-gt-,
+.goog-te-menu-value,
+.goog-te-menu2,
+.goog-te-menu2-item,
+.goog-te-menu2-item div,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-aZ2wEe-wOH Myf,
+.skiptranslate > iframe,
+body > .skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  pointer-events: none !important;
+}
+html, body {
+  top: 0 !important;
+}
+body {
+  position: static !important;
+}
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
