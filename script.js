@@ -186,6 +186,78 @@
   function go(r) {
     location.hash = r;
   }
+  // Country-driven interface translation. The Google Translate website widget
+  // translates all visible UI text without requiring a private API key in this public repo.
+  const countryLanguages = {
+    ES:'es',MX:'es',AR:'es',BO:'es',CL:'es',CO:'es',CR:'es',CU:'es',DO:'es',EC:'es',SV:'es',GQ:'es',GT:'es',HN:'es',NI:'es',PA:'es',PY:'es',PE:'es',UY:'es',VE:'es',
+    FR:'fr',BE:'fr',MC:'fr',SN:'fr',CI:'fr',ML:'fr',NE:'fr',BF:'fr',BJ:'fr',TG:'fr',CD:'fr',CG:'fr',GA:'fr',GN:'fr',HT:'fr',LU:'fr',
+    DE:'de',AT:'de',LI:'de',CH:'de',
+    JP:'ja',CN:'zh-CN',TW:'zh-TW',HK:'zh-TW',SA:'ar',AE:'ar',EG:'ar',QA:'ar',KW:'ar',BH:'ar',OM:'ar',JO:'ar',LB:'ar',IQ:'ar',YE:'ar',MA:'ar',DZ:'ar',TN:'ar',LY:'ar',SD:'ar',
+    BR:'pt',PT:'pt',IT:'it',NL:'nl',KR:'ko',RU:'ru',UA:'uk',TR:'tr',IN:'hi',PK:'ur',BD:'bn',TH:'th',VN:'vi',ID:'id',MY:'ms',PH:'tl',IR:'fa',IL:'he',GR:'el',PL:'pl',SE:'sv',NO:'no',DK:'da',FI:'fi',CZ:'cs',RO:'ro',HU:'hu',BG:'bg',HR:'hr',SK:'sk',SI:'sl',IE:'en',GB:'en',US:'en',CA:'en',AU:'en',NZ:'en',ZA:'en',NG:'en',GH:'en',KE:'en',UG:'en',TZ:'sw'
+  };
+  const translateLanguages = 'af,sq,am,ar,hy,az,eu,be,bn,bs,bg,ca,ceb,zh-CN,zh-TW,co,hr,cs,da,nl,en,eo,et,tl,fi,fr,fy,gl,ka,de,el,gu,ht,ha,haw,he,hi,hmn,hu,is,ig,id,ga,it,ja,jw,kn,kk,km,ko,ku,ky,lo,la,lv,lt,lb,mk,mg,ms,ml,mt,mi,mr,mn,my,ne,no,ny,or,ps,fa,pl,pt,pa,ro,ru,sm,gd,sr,st,sn,sd,si,sk,sl,so,es,su,sw,sv,tg,ta,te,th,tr,uk,ur,uz,vi,cy,xh,yi,yo,zu';
+  function selectedLanguage() {
+    return countryLanguages[state.country] || 'en';
+  }
+  function setTranslationCookie(lang) {
+    try {
+      document.cookie = 'googtrans=/en/' + lang + ';path=/;SameSite=Lax';
+    } catch (e) {}
+  }
+  function syncGoogleTranslation() {
+    const lang = selectedLanguage();
+    setTranslationCookie(lang);
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo && combo.value !== lang) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event('change'));
+    } else if (combo && lang !== 'en') {
+      combo.dispatchEvent(new Event('change'));
+    }
+  }
+  function queueGoogleTranslation() {
+    if (selectedLanguage() === 'en') {
+      setTranslationCookie('en');
+    }
+    window.setTimeout(syncGoogleTranslation, 650);
+  }
+  window.googleTranslateElementInit = function () {
+    try {
+      if (!window.google || !google.translate || !google.translate.TranslateElement) return;
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: translateLanguages,
+        autoDisplay: false,
+        multilanguagePage: true
+      }, 'ticketwaves-google-translate');
+      window.setTimeout(syncGoogleTranslation, 900);
+    } catch (e) {
+      // The app remains fully usable in English if the translation service is unavailable.
+    }
+  };
+  function loadGoogleTranslation() {
+    if (!document.getElementById('ticketwaves-google-translate')) {
+      const host = document.createElement('div');
+      host.id = 'ticketwaves-google-translate';
+      host.setAttribute('aria-hidden', 'true');
+      host.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);left:-9999px;top:-9999px';
+      document.body.appendChild(host);
+    }
+    setTranslationCookie(selectedLanguage());
+    if (!document.querySelector('script[data-ticketwaves-translate]')) {
+      const script = document.createElement('script');
+      script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      script.async = true;
+      script.setAttribute('data-ticketwaves-translate', 'true');
+      script.onerror = function () {
+        // Keep the original interface available when a network or ad-blocking rule blocks translation.
+      };
+      document.head.appendChild(script);
+    } else {
+      queueGoogleTranslation();
+    }
+  }
+
   function currentCountry() {
     return countries.find(c => c[0] === state.country) || countries[0];
   }
@@ -193,11 +265,12 @@
     if (!d) return '';
     const x = new Date(d + 'T12:00:00');
     if (Number.isNaN(x.getTime())) return d;
+    const locale = ({es:'es',fr:'fr',de:'de',ja:'ja', 'zh-CN':'zh-CN', 'zh-TW':'zh-TW', ar:'ar',pt:'pt',it:'it',nl:'nl',ko:'ko',ru:'ru',uk:'uk',tr:'tr',hi:'hi',ur:'ur',bn:'bn',th:'th',vi:'vi',id:'id',ms:'ms',fa:'fa',he:'he',el:'el',pl:'pl',sv:'sv',no:'no',da:'da',fi:'fi',cs:'cs',ro:'ro',hu:'hu',bg:'bg',hr:'hr',sk:'sk',sl:'sl',sw:'sw'})[selectedLanguage()] || 'en';
     const day = x
-      .toLocaleDateString(undefined, { weekday: 'short' })
+      .toLocaleDateString(locale, { weekday: 'short' })
       .toUpperCase();
     const mon = x
-      .toLocaleDateString(undefined, { month: 'short' })
+      .toLocaleDateString(locale, { month: 'short' })
       .toUpperCase();
     return (
       day +
@@ -286,8 +359,10 @@
     if (!countries.some(c => c[0] === code)) return;
     state.country = code;
     save();
+    setTranslationCookie(selectedLanguage());
     closeModal();
     main();
+    queueGoogleTranslation();
     toast('Country changed to ' + currentCountry()[2]);
   }
   function render(body, active) {
@@ -300,6 +375,7 @@
       (ticketDetailPage ? '' : bottom(active)) +
       '</div>';
     applyTheme();
+    queueGoogleTranslation();
   }
   function showHelp() {
     alert('Need help? Use For You to edit your event and tickets.');
@@ -1095,6 +1171,7 @@
 
   window.addEventListener('hashchange', main);
   document.addEventListener('DOMContentLoaded', main);
+  loadGoogleTranslation();
   main();
   save();
 })();
