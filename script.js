@@ -258,6 +258,64 @@
     }
   }
 
+  // Google Translate injects its own banner and helper frames asynchronously.
+  // Keep the translation engine, but continuously suppress all user-facing controls.
+  function hideGoogleTranslateInterface() {
+    const selectors = [
+      'iframe.goog-te-banner-frame',
+      '.goog-te-banner-frame',
+      '.goog-te-menu-frame',
+      '.goog-te-balloon-frame',
+      '.goog-te-gadget',
+      '.goog-te-gadget-simple',
+      '.goog-te-spinner-pos',
+      '#goog-gt-tt',
+      '.goog-tooltip',
+      '.VIpgJd-ZVi9od-ORHb-OEVmcd',
+      '.VIpgJd-ZVi9od-l4eHX-hSRGPd',
+      '.VIpgJd-ZVi9od-ORHb',
+      '.VIpgJd-ZVi9od-aZ2wEe-wOHMyf',
+      'body > .skiptranslate',
+      '.skiptranslate > iframe'
+    ];
+    selectors.forEach(selector => {
+      document.querySelectorAll(selector).forEach(node => {
+        node.style.setProperty('display', 'none', 'important');
+        node.style.setProperty('visibility', 'hidden', 'important');
+        node.style.setProperty('opacity', '0', 'important');
+        node.style.setProperty('pointer-events', 'none', 'important');
+        node.style.setProperty('width', '0', 'important');
+        node.style.setProperty('height', '0', 'important');
+        node.style.setProperty('max-height', '0', 'important');
+        if (node.tagName === 'IFRAME') node.setAttribute('aria-hidden', 'true');
+      });
+    });
+    document.documentElement.style.setProperty('top', '0', 'important');
+    document.body.style.setProperty('top', '0', 'important');
+    document.body.style.setProperty('margin-top', '0', 'important');
+    document.body.style.setProperty('position', 'static', 'important');
+  }
+  function installGoogleTranslateUiGuard() {
+    if (window.__ticketwavesTranslateUiGuard) {
+      hideGoogleTranslateInterface();
+      return;
+    }
+    window.__ticketwavesTranslateUiGuard = true;
+    hideGoogleTranslateInterface();
+    const observer = new MutationObserver(() => hideGoogleTranslateInterface());
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'style']
+    });
+    window.addEventListener('load', hideGoogleTranslateInterface);
+    window.addEventListener('resize', hideGoogleTranslateInterface);
+    window.setInterval(hideGoogleTranslateInterface, 700);
+  }
+  installGoogleTranslateUiGuard();
+
+
   function currentCountry() {
     return countries.find(c => c[0] === state.country) || countries[0];
   }
